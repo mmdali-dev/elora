@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+
+data/
+*.db
+*.db-shm
+*.db-wal
+uploads/
+
+bin/
+coverage.out
+*.test
+/elora
+
+.DS_Store

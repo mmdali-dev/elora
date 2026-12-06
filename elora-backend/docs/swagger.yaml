@@ -1,0 +1,784 @@
+basePath: /
+definitions:
+  dto.Account:
+    properties:
+      created_at:
+        type: string
+      id:
+        example: 1
+        type: integer
+      phone:
+        example: "+989121234567"
+        type: string
+      profile:
+        $ref: '#/definitions/dto.ProfilePrivate'
+      updated_at:
+        type: string
+    type: object
+  dto.AccountResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Account'
+    type: object
+  dto.AuthData:
+    properties:
+      access_token:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      account:
+        $ref: '#/definitions/dto.Account'
+      expires_at:
+        type: string
+      expires_in:
+        example: 3600
+        type: integer
+      token_type:
+        example: Bearer
+        type: string
+    type: object
+  dto.AuthResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.AuthData'
+    type: object
+  dto.CategoriesResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Category'
+        type: array
+    type: object
+  dto.Category:
+    properties:
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Photography
+        type: string
+      name_local:
+        example: عکاسی
+        type: string
+      slug:
+        example: photography
+        type: string
+    type: object
+  dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  dto.LoginRequest:
+    properties:
+      password:
+        example: a-strong-example-password
+        type: string
+      phone:
+        example: "+989121234567"
+        type: string
+    type: object
+  dto.Media:
+    properties:
+      portfolio_media_id:
+        description: Delete key returned only for owner portfolio items; id remains the asset ID.
+        example: 3
+        type: integer
+      created_at:
+        type: string
+      id:
+        example: 10
+        type: integer
+      media_type:
+        example: image
+        type: string
+      mime_type:
+        example: image/jpeg
+        type: string
+      size:
+        example: 102400
+        type: integer
+      url:
+        example: /media/brand/00000000-0000-0000-0000-000000000000.jpg
+        type: string
+    type: object
+  dto.MediaResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Media'
+    type: object
+  dto.PortfolioResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Media'
+        type: array
+      meta:
+        $ref: '#/definitions/httpx.Meta'
+    type: object
+  dto.ProfilePatchRequest:
+    properties:
+      bio:
+        type: string
+      business_phone:
+        type: string
+      category_ids:
+        items:
+          type: integer
+        type: array
+      display_name:
+        type: string
+    type: object
+  dto.ProfilePrivate:
+    properties:
+      bio:
+        example: A short introduction.
+        type: string
+      brand_image:
+        $ref: '#/definitions/dto.Media'
+      business_phone:
+        example: "+982112345678"
+        type: string
+      categories:
+        items:
+          $ref: '#/definitions/dto.Category'
+        type: array
+      created_at:
+        type: string
+      display_name:
+        example: Example Studio
+        type: string
+      id:
+        example: 1
+        type: integer
+      portfolio_count:
+        example: 3
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  dto.ProfilePublic:
+    properties:
+      bio:
+        example: A short introduction.
+        type: string
+      brand_image:
+        $ref: '#/definitions/dto.Media'
+      business_phone:
+        example: "+982112345678"
+        type: string
+      categories:
+        items:
+          $ref: '#/definitions/dto.Category'
+        type: array
+      created_at:
+        type: string
+      display_name:
+        example: Example Studio
+        type: string
+      id:
+        example: 1
+        type: integer
+      portfolio_count:
+        example: 3
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  dto.ProfileResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ProfilePrivate'
+    type: object
+  dto.ProfilesResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ProfilePublic'
+        type: array
+      meta:
+        $ref: '#/definitions/httpx.Meta'
+    type: object
+  dto.PublicProfileResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ProfilePublic'
+    type: object
+  dto.RandomMeta:
+    properties:
+      has_next:
+        example: true
+        type: boolean
+      has_previous:
+        example: false
+        type: boolean
+      limit:
+        example: 20
+        type: integer
+      page:
+        example: 1
+        type: integer
+      seed:
+        example: "123456789012345678"
+        type: string
+      total:
+        example: 42
+        type: integer
+      total_pages:
+        example: 3
+        type: integer
+    type: object
+  dto.RandomProfilesResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ProfilePublic'
+        type: array
+      meta:
+        $ref: '#/definitions/dto.RandomMeta'
+    type: object
+  dto.RegisterRequest:
+    properties:
+      password:
+        example: a-strong-example-password
+        type: string
+      phone:
+        example: "+989121234567"
+        type: string
+    type: object
+  httpx.ErrorBody:
+    properties:
+      code:
+        example: VALIDATION_ERROR
+        type: string
+      fields:
+        additionalProperties:
+          type: string
+        type: object
+      message:
+        example: Invalid request.
+        type: string
+    type: object
+  httpx.ErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/httpx.ErrorBody'
+    type: object
+  httpx.Meta:
+    properties:
+      has_next:
+        example: true
+        type: boolean
+      has_previous:
+        example: false
+        type: boolean
+      limit:
+        example: 20
+        type: integer
+      page:
+        example: 1
+        type: integer
+      total:
+        example: 42
+        type: integer
+      total_pages:
+        example: 3
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: REST API for a business-profile directory with phone/password auth,
+    one profile per user, categories, portfolio media, public search, and seeded random
+    discovery.
+  title: Elora Business Directory API
+  version: "1.0"
+paths:
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Returns a stateless HS256 bearer token. Unknown accounts and wrong
+        passwords share one generic error.
+      parameters:
+      - description: Login payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Log in
+      tags:
+      - auth
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Creates a user and its empty business profile atomically. Phone
+        numbers are normalized to E.164.
+      parameters:
+      - description: Registration payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "413":
+          description: Request Entity Too Large
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Register an account
+      tags:
+      - auth
+  /api/v1/categories:
+    get:
+      description: Public category list, ordered by name.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CategoriesResponse'
+      summary: List categories
+      tags:
+      - public
+  /api/v1/me:
+    get:
+      description: Returns the authenticated account, including its private profile
+        DTO. The login phone is never exposed on public endpoints.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AccountResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Current account
+      tags:
+      - account
+  /api/v1/me/brand-image:
+    delete:
+      description: Removes the brand image record and its stored file.
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete brand image
+      tags:
+      - account
+    put:
+      consumes:
+      - multipart/form-data
+      description: 'multipart/form-data with a `file` field. Images only: JPEG, PNG,
+        WebP. Content is sniffed and decoded; the previous image is deleted only after
+        the replacement succeeds.'
+      parameters:
+      - description: Brand image
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProfileResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "413":
+          description: Request Entity Too Large
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "415":
+          description: Unsupported Media Type
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Replace brand image
+      tags:
+      - account
+  /api/v1/me/portfolio:
+    get:
+      description: Paginated portfolio media for the authenticated account.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.PortfolioResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List own portfolio
+      tags:
+      - account
+    post:
+      consumes:
+      - multipart/form-data
+      description: multipart/form-data with a `file` field. Accepts JPEG, PNG, WebP,
+        MP4, WebM. One item per request; repeat without a lifetime item cap.
+      parameters:
+      - description: Portfolio image or video
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.MediaResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "413":
+          description: Request Entity Too Large
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "415":
+          description: Unsupported Media Type
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Add one portfolio item
+      tags:
+      - account
+  /api/v1/me/portfolio/{media_id}:
+    delete:
+      description: Ownership is derived from the bearer token; other users' media
+        is reported as not found.
+      parameters:
+      - description: portfolio_media_id from the owner list or upload response (not the asset id)
+        in: path
+        name: media_id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete one portfolio item
+      tags:
+      - account
+  /api/v1/me/profile:
+    patch:
+      consumes:
+      - application/json
+      description: 'PATCH semantics: omitted fields stay unchanged; category_ids replaces
+        the full set; [] clears it; unknown category IDs roll back the whole update;
+        empty display_name makes the profile undiscoverable.'
+      parameters:
+      - description: Partial profile update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ProfilePatchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProfileResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update own business profile
+      tags:
+      - account
+  /api/v1/profiles:
+    get:
+      description: 'Literal substring search on the brand display name (max 200 characters)
+        with Unicode-aware normalization and case folding. `%` and `_` are literal.
+        Deterministic order: normalized name, then ID.'
+      parameters:
+      - description: Substring of the display brand name (max 200 characters)
+        in: query
+        name: q
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProfilesResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Search public profiles
+      tags:
+      - public
+  /api/v1/profiles/{profile_id}:
+    get:
+      description: Returns a discoverable profile only (non-empty trimmed display
+        name). Never exposes the account login phone.
+      parameters:
+      - description: Profile ID
+        in: path
+        name: profile_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.PublicProfileResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Public profile detail
+      tags:
+      - public
+  /api/v1/profiles/{profile_id}/portfolio:
+    get:
+      description: Paginated portfolio for a discoverable profile. Profile responses
+        carry only a count.
+      parameters:
+      - description: Profile ID
+        in: path
+        name: profile_id
+        required: true
+        type: integer
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.PortfolioResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Public portfolio listing
+      tags:
+      - public
+  /api/v1/profiles/random:
+    get:
+      description: Deterministic seeded shuffle over eligible profile IDs. Reuse the
+        returned seed for later pages. A new seed starts a new order. This is an MVP
+        strategy that scans eligible IDs; it assumes unchanged membership and is not
+        snapshot isolation.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Positive 63-bit decimal seed; omitted means generate and return
+          one
+        in: query
+        name: seed
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.RandomProfilesResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Seeded random profile discovery
+      tags:
+      - public
+  /healthz:
+    get:
+      description: Verifies database connectivity.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.HealthResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Health check
+      tags:
+      - operational
+  /media/{key}:
+    get:
+      description: Controlled static serving of generated storage keys only. No directory
+        listing.
+      parameters:
+      - description: Storage key
+        in: path
+        name: key
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httpx.ErrorResponse'
+      summary: Serve stored media
+      tags:
+      - operational
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and the JWT access token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
